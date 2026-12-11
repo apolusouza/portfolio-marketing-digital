@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paulo Henrique (@paulohenrique) — Portfólio de Design</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none} img,video{display:block;width:100%}
+main{padding-top:0;max-width:1280px;margin:0 auto}
+/* perfil */
+.profile{text-align:center;padding:28px 16px 8px}
+.profile .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 14px}
+.profile h1{font-size:34px;font-weight:600;letter-spacing:-.5px}
+.profile .handle{color:#5f5f5f;font-size:15px;margin-top:4px}
+.profile .bio{max-width:560px;margin:12px auto 0;font-size:16px;line-height:1.45}
+.profile .bio b{font-weight:600}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btn{padding:13px 20px;border-radius:24px;font-weight:600;font-size:16px;background:#e9e9e9}
+.btn:hover{background:#ddd}.btn.red{background:#e60023;color:#fff}.btn.red:hover{background:#ad081b}
+.tabs{display:flex;gap:26px;justify-content:center;margin-top:28px}
+.tab{font-size:16px;font-weight:600;padding:8px 4px;border-bottom:3px solid transparent}
+.tab.on{border-color:#111}
+/* pastas */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;padding:26px 16px 60px}
+.board{text-align:left}
+.board .cover{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:170px;border-radius:18px;overflow:hidden;background:#f0f0f0}
+.board .cover img{height:100%;object-fit:cover}
+.board .cover img:first-child{grid-row:span 2}
+.board:hover .cover{filter:brightness(.92)}
+.board h3{font-size:19px;font-weight:600;margin-top:12px}
+.board p{color:#5f5f5f;font-size:14px;margin-top:2px}
+/* pins masonry */
+.boardhead{padding:22px 16px 4px;text-align:center}
+.boardhead h2{font-size:30px;font-weight:600}
+.boardhead p{color:#5f5f5f;margin-top:4px}
+.back{font-weight:600;padding:10px 16px;border-radius:24px;background:#e9e9e9;margin:14px 0 0 16px}
+.back:hover{background:#ddd}
+.masonry{columns:5 220px;column-gap:16px;padding:20px 16px 60px}
+.pin{break-inside:avoid;margin-bottom:22px;cursor:zoom-in}
+.pin .thumb{position:relative;border-radius:18px;overflow:hidden;background:#f0f0f0}
+.pin .thumb img{transition:filter .15s}
+.pin:hover .thumb img{filter:brightness(.82)}
+.pin .save{position:absolute;top:10px;right:10px;background:#e60023;color:#fff;font-weight:700;padding:11px 16px;border-radius:24px;opacity:0;transition:opacity .15s}
+.pin:hover .save{opacity:1}
+.pin .play{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:13px}
+.pin h4{font-size:15px;font-weight:600;margin-top:9px;line-height:1.3}
+.pin p{color:#5f5f5f;font-size:13px;margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sectionhead{font-size:20px;font-weight:600;padding:18px 16px 0}
+.empty{text-align:center;color:#5f5f5f;padding:60px 16px;font-size:17px}
+footer{text-align:center;color:#767676;font-size:13px;padding:0 16px 40px;line-height:1.7}
+footer a{text-decoration:underline}
+/* modal pin */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;display:none;overflow:auto;padding:28px 14px}
+.overlay.on{display:block}
+.modal{background:#fff;border-radius:28px;max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;position:relative}
+.modal .media{background:#111;display:grid;place-items:center}
+.modal .media img,.modal .media video{max-height:82vh;object-fit:contain}
+.modal .side{padding:26px 26px 30px}
+.modal .side .boardtag{display:inline-block;background:#f1f1f1;border-radius:16px;padding:7px 13px;font-size:13px;font-weight:600;margin-bottom:14px}
+.modal h2{font-size:27px;font-weight:600;line-height:1.2}
+.modal .desc{margin-top:14px;font-size:16px;line-height:1.55;color:#222}
+.modal .who{display:flex;gap:12px;align-items:center;margin-top:24px}
+.modal .who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.modal .who b{display:block;font-size:15px}.modal .who span{color:#5f5f5f;font-size:13px}
+.close{position:fixed;top:14px;left:14px;width:48px;height:48px;border-radius:50%;background:#fff;font-size:20px;z-index:90;display:none;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.close.on{display:grid}
+.soundbtn{position:fixed;right:16px;bottom:16px;z-index:95;background:#111;color:#fff;border-radius:24px;padding:11px 16px;font-weight:600;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:.92}
+.soundbtn:hover{opacity:1}
+@media(max-width:760px){
+.modal{grid-template-columns:1fr}
+ .profile h1{font-size:28px}.boards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+ .masonry{columns:2 150px}
+}
+</style></head><body>
+<main id="app"></main>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closePin()"><div class="modal" id="modal"></div></div>
+<button class="close" id="closeBtn" onclick="closePin()" aria-label="Fechar">✕</button>
+<audio id="bgMusic" src="assets/trilha-fundo.mp3" loop preload="none"></audio>
+<button class="soundbtn" id="soundBtn" onclick="toggleMusic()" aria-label="Ligar ou desligar música de fundo">♪ Ligar som</button>
+<script>
+const DATA={"pins": [{"board": "Feed", "img": "assets/feed-feed-sala-oficial-natal-0.webp", "title": "Campanha de Natal — Sala do Saber", "desc": "Peça institucional de fim de ano com os alunos no centro, em formato de árvore de Natal. Direção de arte sazonal sem perder a identidade da marca.", "sub": null}, {"board": "Feed", "img": "assets/feed-gemini-generated-image-3-1.webp", "title": "Contagem regressiva ENEM — 39 dias", "desc": "Criativo de urgência para a reta final do ENEM: número grande, benefício direto e personagem que para o dedo no feed. Peça pensada para clique e matrícula.", "sub": "Contagem regressiva ENEM"}, {"board": "Feed", "img": "assets/feed-gemini-generated-image-4-2.webp", "title": "Dia do Estudante", "desc": "Peça de data comemorativa com tipografia como elemento principal, mantendo a identidade roxa reconhecível mesmo sem ler o texto.", "sub": null}, {"board": "Feed", "img": "assets/feed-mentoria-enem-disparo-3.webp", "title": "Mentoria ENEM — campanha de captação", "desc": "Arte de conversão: oferta clara, prova social com alunos reais e chamada direta. Hierarquia visual para entender a oferta em poucos segundos.", "sub": null}, {"board": "Feed", "img": "assets/feed-whatsapp-image-2026-09-17-at-16-01-47-4.webp", "title": "Contagem regressiva ENEM — 44 dias", "desc": "Segunda peça da série de contagem regressiva: mesmo sistema visual, gancho novo. Sustenta a campanha por semanas sem cansar o público.", "sub": "Contagem regressiva ENEM"}, {"board": "Feed", "img": "assets/feed-carrossel-1.webp", "title": "Carrossel “A Invocação do Miau” — capa", "desc": "Carrossel de conteúdo que mistura curiosidade e humor para ensinar, com fechamento em cupom de desconto. Entretém primeiro, vende no final.", "sub": "Carrossel “A Invocação do Miau”"}, {"board": "Feed", "img": "assets/feed-carrossel-2.webp", "title": "Carrossel “A Invocação do Miau” — tela 2", "desc": "Telas de leitura leve que seguram o aluno até a última página do carrossel.", "sub": "Carrossel “A Invocação do Miau”"}, {"board": "Feed", "img": "assets/feed-carrossel-3.webp", "title": "Carrossel “A Invocação do Miau” — tela 3", "desc": "Sequência narrativa com ritmo visual consistente entre as telas.", "sub": "Carrossel “A Invocação do Miau”"}, {"board": "Feed", "img": "assets/feed-carrossel-4.webp", "title": "Carrossel “A Invocação do Miau” — fechamento", "desc": "Fechamento com chamada para ação e cupom: o conteúdo vira conversão.", "sub": "Carrossel “A Invocação do Miau”"}, {"board": "Feed", "img": "assets/ilustracao-1.webp", "title": "Ilustração autoral", "desc": "Personagem autoral desenhado por mim, usado como identidade visual do perfil. Repertório de ilustração além das peças comerciais.", "sub": null}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-01-1.webp", "title": "Black Friday — story 1", "desc": "Sequência de stories de campanha em formato vertical 9:16, pensada para leitura rápida com o polegar.", "sub": "Black Friday"}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-01-2.webp", "title": "Black Friday — story 2", "desc": "Continuidade visual entre telas: mesma identidade, informação nova a cada story.", "sub": "Black Friday"}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-01-3.webp", "title": "Black Friday — story 3", "desc": "Fechamento da sequência com chamada para ação.", "sub": "Black Friday"}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-02-1.webp", "title": "Desafio Musical — story 1", "desc": "Sequência temática para engajamento nos stories, com personagem como fio condutor.", "sub": "Desafio Musical"}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-02-2.webp", "title": "Desafio Musical — story 2", "desc": "Ritmo de telas curtas para manter a atenção até o fim da sequência.", "sub": "Desafio Musical"}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-02-3.webp", "title": "Desafio Musical — story 3", "desc": "Identidade visual consistente em todas as telas da sequência.", "sub": "Desafio Musical"}, {"board": "Storys", "img": "assets/story-sequ-u00cancia-02-4.webp", "title": "Desafio Musical — story 4", "desc": "Encerramento da sequência com convite à interação.", "sub": "Desafio Musical"}, {"board": "Storys", "img": "assets/story-seq-03-1.webp", "title": "E se...? — story 1", "desc": "E se você fosse teletransportado para Marte? Sequência de curiosidade que conta uma história: prepare-se para um ambiente hostil e fascinante, o planeta vermelho.", "sub": "E se...?"}, {"board": "Storys", "img": "assets/story-seq-03-2.webp", "title": "E se...? — story 2", "desc": "Marte tem uma atmosfera muito fina, composta principalmente por dióxido de carbono, o que torna difícil a respiração sem suporte externo.", "sub": "E se...?"}, {"board": "Storys", "img": "assets/story-seq-03-3.webp", "title": "E se...? — story 3", "desc": "A gravidade de Marte é mais fraca: você pesaria apenas 38% do que pesa na Terra. Movimentos mais fáceis e saltos muito mais altos.", "sub": "E se...?"}, {"board": "Storys", "img": "assets/story-seq-03-4.webp", "title": "E se...? — story 4", "desc": "Isso poderia ser emocionante, mas também desorientador no início: a história mantém a curiosidade até a última tela.", "sub": "E se...?"}, {"board": "Storys", "img": "assets/story-seq-03-5.webp", "title": "E se...? — story 5", "desc": "Fechamento leve e engraçado com CTA: e se você utilizasse a monitoria por WhatsApp da Sala do Saber? Descubra mais no site da Sala do Saber.", "sub": "E se...?"}, {"board": "Storys", "img": "assets/story-seq-05-1.webp", "title": "Sala Prime — story 1", "desc": "Apresentação do produto Sala Prime em sequência vertical de venda.", "sub": "Sala Prime"}, {"board": "Storys", "img": "assets/story-seq-05-2.webp", "title": "Sala Prime — story 2", "desc": "Benefícios apresentados um por tela, sem poluir a leitura.", "sub": "Sala Prime"}, {"board": "Storys", "img": "assets/story-seq-05-3.webp", "title": "Sala Prime — story 3", "desc": "Fechamento com chamada para ação da sequência Sala Prime.", "sub": "Sala Prime"}, {"board": "Storys", "img": "assets/story-avulso-1.webp", "title": "E se… Marte — story", "desc": "Peça avulsa de curiosidade científica para engajamento nos stories.", "sub": null}, {"board": "Banners", "img": "assets/banner-banner-black-friday-sala-do-saber-0.webp", "title": "Black Friday Sala do Saber — banner", "desc": "Banner de campanha com oferta, preço e benefícios em uma leitura só, botão de compra em destaque. Criativo de performance, feito para converter.", "sub": null}, {"board": "Banners", "img": "assets/banner-show-do-aprovado-plano-sala-vip-1.webp", "title": "Show do Aprovado — Plano Sala VIP", "desc": "Prova social (+10 mil aprovados), preço e chamada para compra, com a aluna aprovada humanizando a oferta.", "sub": null}, {"board": "Banners", "img": "assets/banner-gemini-generated-image-cs7tmrcs7tmrcs7t-2.webp", "title": "Sala VIP — oferta do dia", "desc": "Peça vertical de oferta com preço em destaque, para stories, anúncios verticais e páginas de venda no celular.", "sub": null}, {"board": "Banners", "img": "assets/banner-banner-desktop-3.webp", "title": "Sala VIP — banner desktop", "desc": "Versão desktop da campanha: preço, bônus e botão adaptados ao formato largo sem perder a hierarquia.", "sub": null}, {"board": "Banners", "img": "assets/banner-banner-mobile-1-1-1-4.webp", "title": "Sala VIP — banner mobile", "desc": "A mesma campanha redesenhada para o celular, na ordem de leitura de quem navega com o polegar. Adaptação de formato de verdade.", "sub": null}, {"board": "Brand Design", "img": "assets/brand-logo-paiva-por-u00c7-u00d5es-2.webp", "title": "Paiva Porções — logotipo", "desc": "Logotipo com mascote próprio: o frango de óculos vira o rosto da marca e funciona em embalagem, fachada, outdoor e redes sociais.", "sub": "Paiva Porções"}, {"board": "Brand Design", "img": "assets/brand-caixa-delivery-paiva-0.webp", "title": "Paiva Porções — embalagem de delivery", "desc": "Identidade aplicada na caixa que chega na casa do cliente: logo, slogan e contatos legíveis. Branding no ponto de contato real.", "sub": "Paiva Porções"}, {"board": "Brand Design", "img": "assets/brand-card-u00c1pio-digital-paiva-por-u00c7-u00d5es-1.webp", "title": "Paiva Porções — cardápio", "desc": "Cardápio com a mesma paleta e tipografia da embalagem e do outdoor. Consistência em todos os pontos de contato.", "sub": "Paiva Porções"}, {"board": "Brand Design", "img": "assets/brand-outdoor-paiva-por-u00c7-u00d5es-3.webp", "title": "Paiva Porções — outdoor", "desc": "Mídia exterior com leitura à distância: marca grande, segmento claro e contatos. Entendida em segundos, de dentro do carro.", "sub": "Paiva Porções"}, {"board": "Brand Design", "img": "assets/brand-outdoor-supremo-agro-6.webp", "title": "Supremo Agro — outdoor", "desc": "Outdoor institucional da consultoria agrícola: marca, símbolo e paisagem do campo em uma leitura só.", "sub": "Supremo Agro"}, {"board": "Brand Design", "img": "assets/brand-camiseta-supremo-agro-4.webp", "title": "Supremo Agro — uniforme", "desc": "Identidade aplicada ao uniforme: o time vira mídia da empresa no campo e na cidade.", "sub": "Supremo Agro"}, {"board": "Brand Design", "img": "assets/brand-cart-u00d5es-supremo-agro-5.webp", "title": "Supremo Agro — cartões de visita", "desc": "Papelaria corporativa frente e verso com a identidade verde da consultoria agrícola.", "sub": "Supremo Agro"}, {"board": "Videomaker", "img": "assets/reel-1-poster.webp", "title": "Corte de aula — vídeo 1", "desc": "Edição de corte de aula para redes sociais: ritmo, legenda e enquadramento vertical.", "video": "assets/reel-1.mp4", "sub": null}, {"board": "Videomaker", "img": "assets/reel-2-poster.webp", "title": "Corte de aula — vídeo 2", "desc": "Corte vertical pensado para retenção nos primeiros segundos.", "video": "assets/reel-2.mp4", "sub": null}, {"board": "Videomaker", "img": "assets/reel-3-poster.webp", "title": "Corte de aula — vídeo 3", "desc": "Trecho de aula editado para divulgação e captação de alunos.", "video": "assets/reel-3.mp4", "sub": null}, {"board": "Videomaker", "img": "assets/reel-4-poster.webp", "title": "Anúncio de tráfego — vídeo 1", "desc": "Criativo em vídeo para tráfego pago, com gancho rápido e chamada para ação.", "video": "assets/reel-4.mp4", "sub": null}, {"board": "Videomaker", "img": "assets/reel-5-poster.webp", "title": "Anúncio de tráfego — vídeo 2", "desc": "Vídeo de anúncio vertical otimizado para feed e stories.", "video": "assets/reel-5.mp4", "sub": null}, {"board": "Videomaker", "img": "assets/reel-6-poster.webp", "title": "Anúncio de tráfego — vídeo 3", "desc": "Criativo de performance em vídeo para campanha de captação.", "video": "assets/reel-6.mp4", "sub": null}], "boards": [{"name": "Feed", "count": 10, "loose": 4, "covers": ["assets/feed-feed-sala-oficial-natal-0.webp", "assets/feed-gemini-generated-image-3-1.webp", "assets/feed-gemini-generated-image-4-2.webp"], "subs": [{"name": "Carrossel “A Invocação do Miau”", "count": 4, "covers": ["assets/feed-carrossel-1.webp", "assets/feed-carrossel-2.webp", "assets/feed-carrossel-3.webp"]}, {"name": "Contagem regressiva ENEM", "count": 2, "covers": ["assets/feed-gemini-generated-image-3-1.webp", "assets/feed-whatsapp-image-2026-09-17-at-16-01-47-4.webp"]}]}, {"name": "Storys", "count": 16, "loose": 1, "covers": ["assets/story-sequ-u00cancia-01-1.webp", "assets/story-sequ-u00cancia-01-2.webp", "assets/story-sequ-u00cancia-01-3.webp"], "subs": [{"name": "Black Friday", "count": 3, "covers": ["assets/story-sequ-u00cancia-01-1.webp", "assets/story-sequ-u00cancia-01-2.webp", "assets/story-sequ-u00cancia-01-3.webp"]}, {"name": "Desafio Musical", "count": 4, "covers": ["assets/story-sequ-u00cancia-02-1.webp", "assets/story-sequ-u00cancia-02-2.webp", "assets/story-sequ-u00cancia-02-3.webp"]}, {"name": "E se...?", "count": 5, "covers": ["assets/story-seq-03-1.webp", "assets/story-seq-03-2.webp", "assets/story-seq-03-3.webp"]}, {"name": "Sala Prime", "count": 3, "covers": ["assets/story-seq-05-1.webp", "assets/story-seq-05-2.webp", "assets/story-seq-05-3.webp"]}]}, {"name": "Banners", "count": 5, "loose": 5, "covers": ["assets/banner-banner-black-friday-sala-do-saber-0.webp", "assets/banner-show-do-aprovado-plano-sala-vip-1.webp", "assets/banner-gemini-generated-image-cs7tmrcs7tmrcs7t-2.webp"], "subs": []}, {"name": "Brand Design", "count": 7, "loose": 0, "covers": ["assets/brand-logo-paiva-por-u00c7-u00d5es-2.webp", "assets/brand-caixa-delivery-paiva-0.webp", "assets/brand-card-u00c1pio-digital-paiva-por-u00c7-u00d5es-1.webp"], "subs": [{"name": "Paiva Porções", "count": 4, "covers": ["assets/brand-logo-paiva-por-u00c7-u00d5es-2.webp", "assets/brand-caixa-delivery-paiva-0.webp", "assets/brand-card-u00c1pio-digital-paiva-por-u00c7-u00d5es-1.webp"]}, {"name": "Supremo Agro", "count": 3, "covers": ["assets/brand-outdoor-supremo-agro-6.webp", "assets/brand-camiseta-supremo-agro-4.webp", "assets/brand-cart-u00d5es-supremo-agro-5.webp"]}]}, {"name": "Videomaker", "count": 6, "loose": 6, "covers": ["assets/reel-1-poster.webp", "assets/reel-2-poster.webp", "assets/reel-3-poster.webp"], "subs": []}]};
+
+const bgMusic=document.getElementById('bgMusic');bgMusic.volume=0.14;
+function toggleMusic(){const b=document.getElementById('soundBtn');
+ if(bgMusic.paused){bgMusic.play().then(()=>b.textContent='♪ Desligar som').catch(()=>b.textContent='♪ Ligar som');}
+ else{bgMusic.pause();b.textContent='♪ Ligar som';}}
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&!bgMusic.paused){bgMusic.dataset.resume='1';bgMusic.pause();}},true);
+document.addEventListener('pause',e=>{if(e.target.tagName==='VIDEO'&&bgMusic.dataset.resume){delete bgMusic.dataset.resume;bgMusic.play().catch(()=>{});}},true);
+const app=document.getElementById('app');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let view={kind:'boards'};
+function profileHTML(tab){
+ return `<section class="profile">
+  <img class="avatar" src="assets/avatar.webp" alt="Ilustração autoral de Paulo Henrique">
+  <h1>Paulo Henrique | Portifólio </h1>
+  <div class="handle">@paulohenrique</div>
+  <p class="bio"><b>Designer Digital · Marketing 360º</b><br>
+  Campanhas, identidade visual, social media, banners e vídeo.<br>
+  Front-end com HTML, CSS e JavaScript.</p>
+  <div class="actions">
+    <a class="btn" href="https://github.com/apolusouza" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.behance.net/gallery/232411725/Portifolio-Design" target="_blank" rel="noopener">Behance</a>
+  </div>
+  <div class="tabs">
+    <button class="tab ${tab==='boards'?'on':''}" onclick="showBoards()">Criações</button>
+  </div></section>`;
+}
+function pinHTML(p,i){
+ return `<article class="pin" onclick="openPin(${i})">
+  <div class="thumb"><img loading="lazy" src="${p.img}" alt="${esc(p.title)}">
+  <span class="save">Salvar</span>${p.video?'<span class="play">▶</span>':''}</div>
+  <h4>${esc(p.title)}</h4><p>${esc(p.desc)}</p></article>`;
+}
+function masonry(list){
+ if(!list.length) return '<div class="empty">Nenhum pin aqui ainda.</div>';
+ return '<div class="masonry">'+list.map(p=>pinHTML(p,DATA.pins.indexOf(p))).join('')+'</div>';
+}
+function footer(){return `<footer>Paulo Henrique · Designer Digital · Maringá/PR<br>
+ <a href="https://github.com/apolusouza" target="_blank" rel="noopener">GitHub</a> ·
+ <a href="https://www.behance.net/gallery/232411725/Portifolio-Design" target="_blank" rel="noopener">Behance</a></footer>`}
+function boardCard(b,onclick,label){
+ return `<button class="board" onclick="${onclick}">
+  <span class="cover">${b.covers.map(c=>`<img loading="lazy" src="${c}" alt="">`).join('')}</span>
+  <h3>${esc(b.name)}</h3><p>${label||(b.count+' pins')}</p></button>`;
+}
+function render(){
+ if(view.kind==='boards'){
+   app.innerHTML=profileHTML('boards')+'<div class="boards">'+DATA.boards.map((b,i)=>
+    boardCard(b,`openBoard(${i})`, b.subs.length?`${b.count} pins · ${b.subs.length} pastas`:`${b.count} pins`)
+   ).join('')+'</div>'+footer();
+ }else if(view.kind==='board'){
+   const b=DATA.boards[view.bi];
+   const loose=DATA.pins.filter(p=>p.board===b.name&&!p.sub);
+   let h=`<button class="back" onclick="showBoards()">← Criações</button>
+    <div class="boardhead"><h2>${esc(b.name)}</h2><p>${b.count} pins${b.subs.length?` · ${b.subs.length} pastas`:''} · Paulo Henrique</p></div>`;
+   if(b.subs.length){
+     h+='<div class="boards" style="padding-bottom:6px">'+b.subs.map((sb,si)=>
+       boardCard(sb,`openSub(${view.bi},${si})`)).join('')+'</div>';
+   }
+   if(loose.length){
+     if(b.subs.length) h+='<h3 class="sectionhead">'+(b.name==='Storys'?'Story avulso':'Outras peças')+'</h3>';
+     h+=masonry(loose);
+   }
+   app.innerHTML=h+footer();
+ }else if(view.kind==='sub'){
+   const b=DATA.boards[view.bi], sb=b.subs[view.si];
+   const list=DATA.pins.filter(p=>p.board===b.name&&p.sub===sb.name);
+   app.innerHTML=`<button class="back" onclick="openBoard(${view.bi})">← ${esc(b.name)}</button>
+    <div class="boardhead"><h2>${esc(sb.name)}</h2><p>${list.length} pins · ${esc(b.name)} · Paulo Henrique</p></div>`
+    +masonry(list)+footer();
+ }
+ window.scrollTo(0,0);
+}
+function showBoards(){view={kind:'boards'};render();}
+function openBoard(bi){view={kind:'board',bi};render();}
+function openSub(bi,si){view={kind:'sub',bi,si};render();}
+function openPin(i){const p=DATA.pins[i];
+ document.getElementById('modal').innerHTML=`
+  <div class="media">${p.video
+    ?`<video src="${p.video}" poster="${p.img}" controls autoplay muted loop playsinline></video>`
+    :`<img src="${p.img}" alt="${esc(p.title)}">`}</div>
+  <div class="side"><span class="boardtag">Criação · ${p.board}${p.sub?' · '+esc(p.sub):''}</span>
+   <h2>${esc(p.title)}</h2><p class="desc">${esc(p.desc)}</p>
+   <div class="who"><img src="assets/avatar.webp" alt="">
+    <div><b>Paulo Henrique</b><span>@paulohenrique · Designer Digital · Maringá/PR</span></div></div>
+   <div class="actions" style="justify-content:flex-start">
+    <a class="btn" href="https://github.com/apolusouza" target="_blank" rel="noopener">GitHub</a></div>
+  </div>`;
+ document.getElementById('overlay').classList.add('on');
+ document.getElementById('closeBtn').classList.add('on');
+ document.body.style.overflow='hidden';
+}
+function closePin(){document.getElementById('overlay').classList.remove('on');
+ document.getElementById('closeBtn').classList.remove('on');
+ document.getElementById('modal').innerHTML='';document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePin();});
+render();
+</script></body></html>
